@@ -1,0 +1,31 @@
+# Build artifacts
+build/
+.pio/
+.pioenvs/
+.piolibdeps/
+*.hex
+*.elf
+*.bin
+*.o
+*.a
+
+# Arduino IDE
+*.ino.cpp.o
+*.ino.elf
+*.ino.hex
+
+# PlatformIO
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+*.swp
+*.swo
+*~
+
+# Local Claude settings (per-project overrides stay local)
+.claude/settings.local.json.backup
