@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "author": "Muzoka · Aramco Craft Showcase",
+  "editor": "wokwi",
+  "parts": [
+    { "id": "uno",      "type": "wokwi-arduino-uno", "top":    0, "left":    0, "attrs": {} },
+    { "id": "drv",      "type": "wokwi-l298n",       "top":  280, "left":    0, "attrs": {} },
+    { "id": "ml",       "type": "wokwi-dc-motor",    "top":  280, "left": -300, "attrs": { "label": "Left"  } },
+    { "id": "mr",       "type": "wokwi-dc-motor",    "top":  280, "left":  300, "attrs": { "label": "Right" } },
+    { "id": "hc_front", "type": "wokwi-hc-sr04",     "top": -260, "left":    0, "attrs": { "label": "Front" } },
+    { "id": "hc_fl",    "type": "wokwi-hc-sr04",     "top": -200, "left": -300, "attrs": { "label": "FL 45" } },
+    { "id": "hc_fr",    "type": "wokwi-hc-sr04",     "top": -200, "left":  300, "attrs": { "label": "FR 45" } },
+    { "id": "hc_left",  "type": "wokwi-hc-sr04",     "top":   50, "left": -350, "attrs": { "label": "Left"  } },
+    { "id": "hc_right", "type": "wokwi-hc-sr04",     "top":   50, "left":  350, "attrs": { "label": "Right" } }
+  ],
+  "connections": [
+    [ "uno:GND.1", "drv:GND", "black", [] ],
+    [ "uno:5V",    "drv:VCC", "red",   [] ],
+
+    [ "uno:9", "drv:ENA", "green",  [] ],
+    [ "uno:8", "drv:IN1", "violet", [] ],
+    [ "uno:7", "drv:IN2", "blue",   [] ],
+    [ "uno:5", "drv:IN3", "yellow", [] ],
+    [ "uno:4", "drv:IN4", "orange", [] ],
+    [ "uno:3", "drv:ENB", "white",  [] ],
+
+    [ "drv:OUT1", "ml:A", "red",   [] ],
+    [ "drv:OUT2", "ml:B", "black", [] ],
+    [ "drv:OUT3", "mr:A", "red",   [] ],
+    [ "drv:OUT4", "mr:B", "black", [] ],
+
+    [ "uno:5V",    "hc_front:VCC",  "red",    [] ],
+    [ "uno:GND.2", "hc_front:GND",  "black",  [] ],
+    [ "uno:10",    "hc_front:TRIG", "yellow", [] ],
+    [ "uno:11",    "hc_front:ECHO", "green",  [] ],
+
+    [ "uno:5V",    "hc_fl:VCC",  "red",    [] ],
+    [ "uno:GND.2", "hc_fl:GND",  "black",  [] ],
+    [ "uno:2",     "hc_fl:TRIG", "yellow", [] ],
+    [ "uno:12",    "hc_fl:ECHO", "green",  [] ],
+
+    [ "uno:5V",    "hc_fr:VCC",  "red",    [] ],
+    [ "uno:GND.2", "hc_fr:GND",  "black",  [] ],
+    [ "uno:A0",    "hc_fr:TRIG", "yellow", [] ],
+    [ "uno:A1",    "hc_fr:ECHO", "green",  [] ],
+
+    [ "uno:5V",    "hc_left:VCC",  "red",    [] ],
+    [ "uno:GND.3", "hc_left:GND",  "black",  [] ],
+    [ "uno:A2",    "hc_left:TRIG", "yellow", [] ],
+    [ "uno:A3",    "hc_left:ECHO", "green",  [] ],
+
+    [ "uno:5V",    "hc_right:VCC",  "red",    [] ],
+    [ "uno:GND.3", "hc_right:GND",  "black",  [] ],
+    [ "uno:A4",    "hc_right:TRIG", "yellow", [] ],
+    [ "uno:A5",    "hc_right:ECHO", "green",  [] ]
+  ],
+  "dependencies": {}
+}
